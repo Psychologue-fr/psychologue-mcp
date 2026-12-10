@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contacter Psychologue.fr pour son compte
+    url: https://www.psychologue.fr/contact/
+    about: Les demandes personnelles se traitent via le site, sans publication dans GitHub.

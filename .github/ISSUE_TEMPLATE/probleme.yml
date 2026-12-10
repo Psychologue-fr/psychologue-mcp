@@ -1,0 +1,48 @@
+name: Problème technique ou documentaire
+description: Signaler une erreur avec un exemple neutre, sans information personnelle.
+title: "[MCP] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce dépôt est public. N'ajoutez aucune donnée de santé, identité de patient, conversation privée, capture de profil, code ou jeton.
+        Pour un problème personnel de compte, utilisez https://www.psychologue.fr/contact/.
+  - type: dropdown
+    id: sujet
+    attributes:
+      label: Outil ou rubrique concernée
+      options:
+        - chercher_psy
+        - comment_ca_marche
+        - mon_compte (sans joindre de profil)
+        - Connexion au serveur
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: environnement
+    attributes:
+      label: Assistant et date du constat
+      description: Nom et version de l'assistant si connus, date et version du serveur si affichée. Aucune information de compte.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes pour reproduire
+      description: Utilisez une recherche neutre. Ne joignez ni journal complet ni capture contenant des informations personnelles.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: observe
+    attributes:
+      label: Résultat observé
+      description: Décrivez le problème ; pour mon_compte, donnez seulement le code d'erreur éventuel, jamais le contenu du profil.
+    validations:
+      required: true
