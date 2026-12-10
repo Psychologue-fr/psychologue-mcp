@@ -7,10 +7,17 @@ Les entrées décrivent les capacités livrées constatées. Une fonction en pr�
 - Recherche de psychologues par message, en visio ou en cabinet avec `chercher_psy`.
 - Informations du service avec `comment_ca_marche`.
 - Lecture du profil après liaison du compte avec `mon_compte` ; essais complets Claude et ChatGPT encore à confirmer en bêta.
-- Aucun outil d'action pour l'inscription, la messagerie, les séances ou les paiements.
+- Création de compte et choix du psychologue avec `creer_compte`, dépôt du premier message validé avec `ecrire_au_psy` ; téléphone vérifié par SMS et formule choisie dans l'espace patient avant remise au psychologue. Aucun essai d'écriture supplémentaire n'est revendiqué par cette mise à jour documentaire.
+- Aucun outil de lecture de conversation, de poursuite d'un échange existant, de gestion des séances ou de paiement.
 
 ## Documentation — Candidat du 10 décembre 2026
 
 - Première présentation publique préparée : outils, exemples, signalement et fichier descriptif.
-- Adresse définitive du serveur vérifiée en HTTPS ; activation de la page « Dans votre IA » encore à annoncer.
+- Adresse définitive du serveur vérifiée en HTTPS ; page « Dans votre IA » en ligne.
 - Aucune inscription au registre MCP n'est annoncée par cette entrée.
+
+## Documentation — Préparation du registre, 10 décembre 2026
+
+- Inventaire aligné sur les cinq outils réellement annoncés par le serveur ; limites et conditions du premier contact précisées.
+- `server.json` aligné avec la découverte du site et lié au dépôt public de documentation.
+- Procédure du registre, preuve DNS, validation sans publication, publication autorisée et mise à jour dans `docs/REGISTRE.md` ; aucune preuve de domaine ni inscription publiée pendant cette préparation.

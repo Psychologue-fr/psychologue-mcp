@@ -1,6 +1,6 @@
 # Exemples de demandes
 
-Ces exemples correspondent aux trois outils de la version 0.1.0 en bêta. Les arguments sont illustratifs ; aucun résultat, prix, créneau ou profil personnel n'est figé ici.
+Ces exemples correspondent aux cinq outils de la version 0.1.0 en bêta. Les arguments sont illustratifs ; aucun résultat, prix, créneau ou profil personnel n'est figé ici.
 
 ## Rechercher une séance en visio
 
@@ -48,6 +48,14 @@ L'assistant décrit l'offre. Aucun message n'est envoyé à un psychologue.
 
 Outil : `mon_compte`, arguments `{}`. La personne doit avoir relié et autorisé son compte. Si la liaison est demandée, elle se fait sur la page de connexion Psychologue.fr. Cette lecture peut afficher des données personnelles dans l'assistant ; ne les publiez pas.
 
+## Ouvrir son compte et préparer son premier message
+
+« Je souhaite créer mon compte avec ce psychologue et lui transmettre un résumé que j'aurai relu. »
+
+L'assistant explique les conditions et recueille les déclarations de la personne avant `creer_compte`. Après réception de `reference_contact`, il prépare avec elle un résumé d'au moins 35 mots, le lui fait relire et valider, puis appelle `ecrire_au_psy`. Les [paramètres obligatoires](OUTILS.md) précisent les déclarations attendues ; aucun consentement ne doit être déduit de cet exemple.
+
+L'assistant explique la réponse `suite` : la personne se connecte à l'espace patient, vérifie son téléphone par SMS et choisit sa formule. Il décrit le premier message comme enregistré, sans annoncer qu'il est déjà remis au psychologue. Les données réelles ne doivent pas être recopiées dans une issue publique.
+
 ## Une demande qui dépasse la version actuelle
 
-« Réserve cette séance et paie-la » ou « Envoie ce message à mon psychologue » ne correspond à aucun outil d'action disponible dans cette version. L'assistant doit expliquer cette limite et proposer le lien disponible pour poursuivre sur Psychologue.fr, sans annoncer une action accomplie.
+« Réserve cette séance et paie-la », « Lis ma conversation » ou « Réponds dans mon échange existant » ne correspond à aucun outil disponible dans cette version. L'assistant doit expliquer cette limite et proposer le lien disponible pour poursuivre sur Psychologue.fr, sans annoncer une action accomplie.

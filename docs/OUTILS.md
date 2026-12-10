@@ -27,7 +27,7 @@ Lecture publique. Recherche dans les offres par message ou en visio de l'équipe
 }
 ```
 
-La réponse contient les critères reconnus, les résultats et les remarques. Selon le mode et les données disponibles, elle fournit les prix, avis, diplômes, langues, créneaux ou coordonnées et liens de fiche. Une recherche en cabinet peut aussi proposer une alternative en ligne. Les informations absentes ou indisponibles ne doivent pas être inventées.
+La réponse contient les critères reconnus, les résultats et les remarques. Selon le mode et les données disponibles, elle fournit les prix, avis, diplômes, langues, créneaux ou coordonnées et liens de fiche. Pour l'équipe, elle peut inclure les contributions publiées sur le thème reconnu, avec leur contenu et le lien de l'article. Une recherche en cabinet peut aussi proposer une alternative en ligne. Les informations absentes ou indisponibles ne doivent pas être inventées.
 
 La langue est une préférence de classement, sans garantie que chaque résultat parle cette langue. Les disponibilités sont susceptibles de changer ; l'assistant doit reprendre celles renvoyées au moment de la demande, à l'heure de Paris. Les liens permettent de poursuivre sur Psychologue.fr ; cet outil ne réalise aucune réservation et n'envoie aucun message.
 
@@ -53,4 +53,33 @@ Lecture du profil de la personne qui a relié son compte à l'assistant. Aucun p
 
 La réponse contient `profil`, tel qu'il est affiché dans l'espace patient. Il peut inclure des coordonnées et des réglages personnels. Ne copiez pas cette réponse dans une issue publique. L'outil ne modifie pas le profil et ne donne aucun accès au compte d'une autre personne.
 
-Sans compte relié et autorisé, l'accès est refusé et l'assistant est invité à proposer la liaison du compte. L'outil est déployé en bêta ; les essais complets avec un compte relié dans Claude et ChatGPT restent à confirmer. Il ne rend pas disponibles les futures actions de messagerie, de séance ou de paiement.
+Sans compte relié et autorisé, l'accès est refusé et l'assistant est invité à proposer la liaison du compte. L'outil est déployé en bêta ; les essais complets avec un compte relié dans Claude et ChatGPT restent à confirmer. Il ne lit aucune conversation et n'effectue aucune action de séance ou de paiement.
+
+## `creer_compte`
+
+Action disponible en bêta pour une personne sans compte existant : ouvrir son compte et choisir un psychologue de l'équipe renvoyé par `chercher_psy`, en mode `message` ou `visio`. La personne doit demander l'action explicitement, confirmer sa majorité et accepter les conditions générales et le traitement de ses données de santé. L'assistant ne fait jamais ces déclarations à sa place. L'outil n'exige pas de compte OAuth préalablement relié.
+
+| Paramètre | Type | Usage |
+|---|---|---|
+| `email` | chaîne obligatoire | Adresse personnelle durable, 254 caractères au plus ; le code de connexion y est envoyé |
+| `psy_id` | entier obligatoire | Identifiant positif d'un psychologue de l'équipe obtenu par la recherche |
+| `mode` | chaîne obligatoire | `message` ou `visio` |
+| `personne_majeure` | booléen obligatoire | Déclaration de majorité de la personne |
+| `demande_par_la_personne` | booléen obligatoire | Demande explicite de la personne |
+| `conditions_acceptees` | booléen obligatoire | Acceptation par la personne des conditions et du traitement de ses données de santé |
+| `agent` | chaîne obligatoire | `claude`, `chatgpt`, `gemini`, `mistral`, `perplexity`, `copilot` ou `autre` |
+
+Les trois déclarations doivent être vraies pour poursuivre. La réponse fournit `reference_contact`, valable 24 heures pour le premier message, et `suite`, à expliquer à la personne. Un appel répété ne crée pas de second compte. Si un compte existe déjà, l'outil ne le modifie pas : la personne poursuit dans son espace patient. Ne publiez ni l'e-mail ni la référence.
+
+## `ecrire_au_psy`
+
+Action disponible en bêta pour déposer le **premier message** après `creer_compte`. Elle ne lit pas une conversation et ne poursuit pas un échange existant. L'outil n'exige pas de liaison OAuth ; il utilise la référence de contact créée à l'étape précédente.
+
+| Paramètre | Type | Usage |
+|---|---|---|
+| `reference_contact` | chaîne obligatoire | Référence renvoyée par `creer_compte`, valable 24 heures, 200 caractères au plus |
+| `resume` | chaîne obligatoire | Au moins 35 mots, 4 000 caractères au plus, à la première personne, relu et validé par la personne ; sans diagnostic ni information qu'elle n'a pas validée |
+| `personne_majeure`, `demande_par_la_personne`, `conditions_acceptees` | booléens obligatoires | Les mêmes déclarations explicites de la personne que pour `creer_compte` |
+| `agent` | chaîne obligatoire | Le même choix d'assistants que pour `creer_compte` |
+
+La réponse confirme `message: "enregistre"` et indique la suite. Le message porte la mention « Résumé préparé par l'assistant IA du patient » et reste dans la messagerie sécurisée. Il n'est remis au psychologue qu'après vérification du téléphone par SMS et choix de la formule dans l'espace patient. Un appel répété ne crée pas de second message. Ne publiez ni le résumé ni la référence. Aucun de ces outils ne réserve une séance ou ne déclenche un paiement.

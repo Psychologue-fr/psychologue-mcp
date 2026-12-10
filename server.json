@@ -2,9 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "fr.psychologue/mcp",
   "title": "Psychologue.fr",
-  "description": "Bêta : rechercher un psychologue en France, comprendre le service et lire son profil après liaison.",
+  "description": "Bêta : recherche de psy, informations, profil lié, création de compte et premier message.",
   "version": "0.1.0",
-  "websiteUrl": "https://www.psychologue.fr/",
+  "websiteUrl": "https://www.psychologue.fr/agents-ia/",
+  "repository": {
+    "url": "https://github.com/Psychologue-fr/psychologue-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
