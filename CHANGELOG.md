@@ -12,5 +12,5 @@ Les entrées décrivent les capacités livrées constatées. Une fonction en pr�
 ## Documentation — Candidat du 10 décembre 2026
 
 - Première présentation publique préparée : outils, exemples, signalement et fichier descriptif.
-- Adresse définitive indiquée comme cible ; ouverture publique et activation de la page « Dans votre IA » encore à annoncer.
+- Adresse définitive du serveur vérifiée en HTTPS ; activation de la page « Dans votre IA » encore à annoncer.
 - Aucune inscription au registre MCP n'est annoncée par cette entrée.

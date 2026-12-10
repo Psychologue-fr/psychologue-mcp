@@ -8,11 +8,11 @@ Le serveur officiel [Psychologue.fr](https://www.psychologue.fr/) permet à un a
 
 | Élément | Valeur |
 |---|---|
-| Endpoint cible | `https://mcp.psychologue.fr/mcp` |
+| Endpoint | `https://mcp.psychologue.fr/mcp` |
 | Transport | Streamable HTTP |
 | Description du serveur | [server.json](server.json) |
 
-L'ouverture publique de cette adresse reste à confirmer. Lorsqu'elle sera annoncée, ajoutez cette URL dans un assistant compatible avec les serveurs MCP distants. La prise en charge et l'affichage dépendent de l'assistant utilisé.
+Le serveur en bêta répond à cette adresse en HTTPS. Ajoutez cette URL dans un assistant compatible avec les serveurs MCP distants. La prise en charge et l'affichage dépendent de l'assistant utilisé ; les essais complets avec Claude et ChatGPT restent à confirmer.
 
 La page [Psychologue.fr dans votre IA](https://www.psychologue.fr/agents-ia/) est prévue pour accompagner cette ouverture ; son activation reste à annoncer.
 
