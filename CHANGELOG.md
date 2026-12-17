@@ -2,6 +2,14 @@
 
 Les entrées décrivent les capacités livrées constatées. Une fonction en préparation n'est ajoutée qu'après livraison et vérification de sa présence dans `tools/list`. Une mise à jour documentaire ne prouve aucune nouvelle livraison du serveur.
 
+## 0.1.0 — Documentation du 17 décembre 2026
+
+- Inventaire de 19 outils sans liaison, dont quatre lectures publiques. Le compte relié en conserve 18.
+- Recherche par dates, heures, fuseau et budget strict en visio. La présélection ouvre le site.
+- Inscription possible sans choix de psychologue et premier message soumis à une confirmation distincte.
+- Lecture des conversations et réponse selon les droits. Tests et bilans personnels accessibles après accord supplémentaire.
+- Réservation, déplacement, annulation et paiement toujours hors connecteur.
+
 ## 0.1.0 — Bêta, état constaté le 10 décembre 2026
 
 - Recherche de psychologues par message, en visio ou en cabinet avec `chercher_psy`.

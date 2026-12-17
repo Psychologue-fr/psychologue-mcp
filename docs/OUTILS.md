@@ -1,85 +1,96 @@
-# Outils MCP documentés
+# Les outils de Psychologue.fr
 
-Version 0.1.0 en bêta, inventaire vérifié le 10 décembre 2026. La méthode MCP `tools/list` annonce les outils et leurs schémas ; un outil absent de cette liste ne doit pas être présenté comme disponible. Les exemples ci-dessous montrent les arguments d'un appel, sans donnée réelle de patient.
+Inventaire du 17 décembre 2026 pour la version 0.1.0. Les 19 noms ci-dessous proviennent de `tools/list` sans liaison. Une fois le compte relié, `creer_compte` disparaît. Le serveur vérifie les droits à chaque demande. Les schémas de la session précisent les formats acceptés.
 
-## `chercher_psy`
+[Guide de connexion](https://www.psychologue.fr/agents-ia/) · [Exemples de demandes](EXEMPLES.md)
 
-Lecture publique. Recherche dans les offres par message ou en visio de l'équipe Psychologue.fr, ou dans l'annuaire pour une recherche en cabinet.
+## Quatre lectures publiques
 
-| Paramètre | Type | Usage |
-|---|---|---|
-| `mode` | chaîne obligatoire | `message`, `visio` ou `cabinet` |
-| `ville` | chaîne | Ville en France, obligatoire pour `cabinet` ; ignorée pour `message` et `visio` |
-| `theme` | chaîne | Quelques mots, par exemple `anxiété` ; aucun récit personnel |
-| `langue` | chaîne | Langue souhaitée ; les psychologues qui l'indiquent passent en premier |
-| `prix_max_seance_euros` | entier | Prix maximal d'une séance en visio, en euros |
-| `creneau_sous_jours` | entier | Créneau disponible sous ce nombre de jours, de 1 à 14 |
-| `delai_reponse_max_heures` | entier | Délai de réponse constaté maximal, pour message ou visio |
-| `nombre_max` | entier | Nombre maximal de résultats, de 1 à 10 ; 5 par défaut |
-| `rayon_km` | entier | Rayon de recherche en cabinet, de 1 à 70 km ; 70 par défaut |
+### `chercher_psy`
 
-```json
-{
-  "mode": "visio",
-  "theme": "anxiété",
-  "creneau_sous_jours": 7,
-  "nombre_max": 3
-}
-```
+Choisissez le mode de consultation. Pour un cabinet, la ville est nécessaire. Le serveur présente les propositions en visio en premier et les cabinets séparément. La recherche ne contacte aucun professionnel.
 
-La réponse contient les critères reconnus, les résultats et les remarques. Selon le mode et les données disponibles, elle fournit les prix, avis, diplômes, langues, créneaux ou coordonnées et liens de fiche. Pour l'équipe, elle peut inclure les contributions publiées sur le thème reconnu, avec leur contenu et le lien de l'article. Une recherche en cabinet peut aussi proposer une alternative en ligne. Les informations absentes ou indisponibles ne doivent pas être inventées.
+| Paramètres | Utilisation |
+|---|---|
+| `mode` | `message`, `visio` ou `cabinet`. |
+| `ville`, `rayon_km` | Recherche en cabinet. Rayon de 1 à 70 km, 70 par défaut. |
+| `theme`, `langue` | Quelques mots suffisent. Évitez les récits personnels. |
+| `prix_max_seance_euros` | Prix maximal en euros d’une séance en visio. |
+| `creneau_sous_jours` | Premier créneau sous 1 à 14 jours. |
+| `delai_reponse_max_heures` | Délai de réponse constaté. À distinguer de la date de la séance. |
+| `nombre_max` | De 1 à 10, cinq par défaut en recherche classique. Trois profils au plus par page avec les options de visio ci-dessous. |
 
-La langue est une préférence de classement, sans garantie que chaque résultat parle cette langue. Les disponibilités sont susceptibles de changer ; l'assistant doit reprendre celles renvoyées au moment de la demande, à l'heure de Paris. Les liens permettent de poursuivre sur Psychologue.fr ; cet outil ne réalise aucune réservation et n'envoie aucun message.
+Pour la visio, les options suivantes activent la recherche stricte par défaut. N’indiquez ni ville ni rayon.
 
-## `comment_ca_marche`
+| Options de visio | Utilisation |
+|---|---|
+| `strict` | Utilisez `true` pour un critère impératif. Sans correspondance, demandez l’accord avant d’élargir. Avec `false`, les alternatives peuvent assouplir le thème, la langue, le délai de réponse ou le prix. Les horaires restent impératifs. |
+| `date_debut`, `date_fin` | Dates locales incluses au format AAAA-MM-JJ. Un début seul vise une seule journée. |
+| `heure_debut`, `heure_fin` | Heures de début de séance incluses, de 00:00 à 23:59. Pour traverser minuit, séparez les deux jours. |
+| `fuseau_horaire` | Fuseau IANA, par défaut `Europe/Paris`. |
+| `page` | Commencez à 1. Utilisez la page suivante indiquée avec les mêmes critères. Recommencez à 1 si la recherche change. |
+| `psy_id`, `instant_choisi` | Actualisez un seul profil, sans page. Pour revérifier un créneau, reprenez aussi son instant UTC exact. |
 
-Lecture publique. Le paramètre facultatif `sujets` est une liste parmi `modes`, `prix`, `remboursement`, `securite`, `qualite`, `annulation`, `urgence`. Sans paramètre, tous les sujets sont demandés.
+En recherche classique, des alternatives peuvent être proposées automatiquement. Présentez les écarts et les remarques avant les liens. Comparez uniquement les informations disponibles sur chaque fiche, notamment la note et le nombre d’avis par mode. Aucun filtre de note minimale n’est proposé.
 
-```json
-{
-  "sujets": ["modes", "prix", "remboursement"]
-}
-```
+Avec les horaires détaillés, présentez la date, l’heure, le fuseau, le tarif et la durée de chaque séance. Conservez son lien de présélection. Une disponibilité peut changer avant la confirmation sur le site. Le connecteur ne permet pas de réserver, déplacer, annuler ou payer une séance.
 
-La réponse fournit les informations demandées et les remarques éventuelles. Les prix et conditions proviennent du service au moment de la consultation. Lire un prix ne souscrit aucune offre et ne déclenche aucun paiement. Cet outil informe sur l'annulation ; il n'annule pas de séance.
+### `comment_ca_marche`
 
-## `mon_compte`
+Sans paramètre, consultez tous les sujets. Pour cibler la réponse, passez une liste dans `sujets` parmi `modes`, `prix`, `remboursement`, `securite`, `qualite`, `annulation` et `urgence`. L’aide précise aussi l’accès aux outils.
 
-Lecture du profil de la personne qui a relié son compte à l'assistant. Aucun paramètre :
+### `tests_disponibles`
 
-```json
-{}
-```
+Sans paramètre, consultez le catalogue publié. Distinguez les tests des bilans à transmettre. Un bilan ne produit pas de score clinique.
 
-La réponse contient `profil`, tel qu'il est affiché dans l'espace patient. Il peut inclure des coordonnées et des réglages personnels. Ne copiez pas cette réponse dans une issue publique. L'outil ne modifie pas le profil et ne donne aucun accès au compte d'une autre personne.
+### `questionnaire_test`
 
-Sans compte relié et autorisé, l'accès est refusé et l'assistant est invité à proposer la liaison du compte. L'outil est déployé en bêta ; les essais complets avec un compte relié dans Claude et ChatGPT restent à confirmer. Il ne lit aucune conversation et n'effectue aucune action de séance ou de paiement.
+Utilisez le `slug` du test choisi pour lire les questions et les choix. Cette consultation ne commence aucune tentative. Ne collectez pas de réponses lors d’une simple découverte.
 
-## `creer_compte`
+## Deux outils de premier contact
 
-Action disponible en bêta pour une personne sans compte existant : ouvrir son compte et choisir un psychologue de l'équipe renvoyé par `chercher_psy`, en mode `message` ou `visio`. La personne doit demander l'action explicitement, confirmer sa majorité et accepter les conditions générales et le traitement de ses données de santé. L'assistant ne fait jamais ces déclarations à sa place. L'outil n'exige pas de compte OAuth préalablement relié.
+### `creer_compte`
 
-| Paramètre | Type | Usage |
-|---|---|---|
-| `email` | chaîne obligatoire | Adresse personnelle durable, 254 caractères au plus ; le code de connexion y est envoyé |
-| `psy_id` | entier obligatoire | Identifiant positif d'un psychologue de l'équipe obtenu par la recherche |
-| `mode` | chaîne obligatoire | `message` ou `visio` |
-| `personne_majeure` | booléen obligatoire | Déclaration de majorité de la personne |
-| `demande_par_la_personne` | booléen obligatoire | Demande explicite de la personne |
-| `conditions_acceptees` | booléen obligatoire | Acceptation par la personne des conditions et du traitement de ses données de santé |
-| `agent` | chaîne obligatoire | `claude`, `chatgpt`, `gemini`, `mistral`, `perplexity`, `copilot` ou `autre` |
+Si la liaison est disponible, proposez-la en priorité. Sinon, une personne adulte peut demander son inscription par l’assistant. Elle indique son `email`, confirme sa majorité et sa demande, puis accepte les conditions générales et la politique de confidentialité. L’assistant ne répond pas à sa place.
 
-Les trois déclarations doivent être vraies pour poursuivre. La réponse fournit `reference_contact`, valable 24 heures pour le premier message, et `suite`, à expliquer à la personne. Un appel répété ne crée pas de second compte. Si un compte existe déjà, l'outil ne le modifie pas : la personne poursuit dans son espace patient. Ne publiez ni l'e-mail ni la référence.
+Les champs `personne_majeure`, `demande_par_la_personne`, `conditions_acceptees` et `agent` sont obligatoires pour les deux outils de premier contact. Indiquez le nom de l’assistant selon le schéma, ou `autre`.
 
-## `ecrire_au_psy`
+**Compte seul** — Omettez `psy_id` et `mode`. Aucun psychologue n’est affecté et aucun message n’est envoyé.
 
-Action disponible en bêta pour déposer le **premier message** après `creer_compte`. Elle ne lit pas une conversation et ne poursuit pas un échange existant. L'outil n'exige pas de liaison OAuth ; il utilise la référence de contact créée à l'étape précédente.
+**Avec un choix volontaire** — Renseignez ensemble `psy_id` et `mode` (`message` ou `visio`) après accord sur le traitement des données par ce professionnel. Seul ce parcours peut fournir une `reference_contact`, valable 24 heures. Le choix du psychologue ne vaut pas accord d’envoi.
 
-| Paramètre | Type | Usage |
-|---|---|---|
-| `reference_contact` | chaîne obligatoire | Référence renvoyée par `creer_compte`, valable 24 heures, 200 caractères au plus |
-| `resume` | chaîne obligatoire | Au moins 35 mots, 4 000 caractères au plus, à la première personne, relu et validé par la personne ; sans diagnostic ni information qu'elle n'a pas validée |
-| `personne_majeure`, `demande_par_la_personne`, `conditions_acceptees` | booléens obligatoires | Les mêmes déclarations explicites de la personne que pour `creer_compte` |
-| `agent` | chaîne obligatoire | Le même choix d'assistants que pour `creer_compte` |
+### `ecrire_au_psy`
 
-La réponse confirme `message: "enregistre"` et indique la suite. Le message porte la mention « Résumé préparé par l'assistant IA du patient » et reste dans la messagerie sécurisée. Il n'est remis au psychologue qu'après vérification du téléphone par SMS et choix de la formule dans l'espace patient. Un appel répété ne crée pas de second message. Ne publiez ni le résumé ni la référence. Aucun de ces outils ne réserve une séance ou ne déclenche un paiement.
+Préparez le `resume` avec la personne, à la première personne, en 35 mots au moins. Vérifiez le destinataire, faites relire le texte et attendez la confirmation explicite, y compris pour le traitement des données par le psychologue choisi.
+
+- Avec liaison, utilisez le `psy_id` du professionnel de l’équipe choisi. Si la liaison est nécessaire, la personne la valide sur le site.
+- Après inscription avec choix du professionnel, la `reference_contact` permet le premier contact sans liaison. La personne vérifie son téléphone par SMS sur le site.
+
+Le psychologue peut lire le premier message après le choix de la formule. Pour poursuivre une conversation, utilisez l’outil de réponse.
+
+## Profil et messages après liaison
+
+La personne autorise elle-même la liaison sur Psychologue.fr avec vérification par e-mail puis SMS. Ne demandez jamais ses codes. L’accès dépend des droits de son espace patient.
+
+| Outil | Demande et résultat |
+|---|---|
+| `mon_compte` | Lire son profil, sans paramètre ni modification. |
+| `mes_conversations` | Lister les conversations visibles, sans paramètre. Vérifier le droit de réponse avant de proposer un envoi. |
+| `messages_non_lus` | Consulter le compteur à la demande, sans paramètre ni création d’alerte. |
+| `lire_mes_messages` | Lire les messages accessibles du fil `conversation_id` sans les marquer comme lus. |
+| `repondre_au_psy` | Après relecture et accord, envoyer `texte` dans le fil `conversation_id`. La citation `reponse_a` est facultative. En cas de reprise du même envoi, conserver la même `cle_envoi`. |
+
+## Tests et bilans après accord supplémentaire
+
+Respectez les questions, les choix et les avertissements du site. Ne déduisez aucune réponse et ne calculez ni n’interprétez les résultats.
+
+| Outil | Demande et résultat |
+|---|---|
+| `mes_tests` | Consulter jusqu’à 50 tests terminés, sans paramètre. |
+| `commencer_mon_test` | Commencer le test choisi par son `slug`. Chaque appel crée une tentative. Lire ensuite les questions avec `questionnaire_test`. |
+| `repondre_mon_test` | Enregistrer le choix explicite `choice_id` pour la question `question_id` de la tentative `tentative_id`. |
+| `terminer_mon_test` | Terminer la tentative `tentative_id` sans partager le résultat. Pour une roue, transmettre uniquement les valeurs déclarées dans `scores_roue`. |
+| `resultat_mon_test` | Relire le résultat de la tentative `tentative_id` et ses avertissements. |
+| `partager_resultat_test` | Après confirmation spécifique du résultat et du destinataire, partager la tentative terminée `tentative_id` avec `confirmer_partage`. |
+| `lire_mon_bilan` | Lire les chapitres et questions du bilan choisi par son `slug`. |
+| `transmettre_mon_bilan` | Après relecture des réponses et confirmation spécifique du destinataire, transmettre `slug`, `answers` et `confirmer_transmission`. Chaque appel crée un bilan. Ne jamais le renvoyer automatiquement. |

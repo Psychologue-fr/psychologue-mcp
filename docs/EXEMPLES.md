@@ -1,61 +1,53 @@
 # Exemples de demandes
 
-Ces exemples correspondent aux cinq outils de la version 0.1.0 en bêta. Les arguments sont illustratifs ; aucun résultat, prix, créneau ou profil personnel n'est figé ici.
+[Configurer mon assistant](https://www.psychologue.fr/agents-ia/) · [Détail des outils et des autorisations](OUTILS.md)
 
-## Rechercher une séance en visio
+## Rechercher sans compte
 
-« Trouve un psychologue en visio pour l'anxiété, avec un créneau cette semaine. Donne les prix et les liens disponibles. »
-
-Outil : `chercher_psy`.
+**En visio** — « Trouve jusqu’à trois psychologues pour l’anxiété à partir de 18 h, heure de Paris, pour 50 € maximum par séance. Si personne ne convient, demande-moi avant d’élargir. »
 
 ```json
-{"mode":"visio","theme":"anxiété","creneau_sous_jours":7,"nombre_max":3}
+{"mode":"visio","theme":"anxiété","heure_debut":"18:00","fuseau_horaire":"Europe/Paris","prix_max_seance_euros":50,"strict":true,"nombre_max":3}
 ```
 
-L'assistant présente les résultats effectivement renvoyés. La recherche ne réserve pas de séance.
-
-## Rechercher en cabinet
-
-« Cherche un psychologue en cabinet à Lyon, dans un rayon de 20 km. »
-
-Outil : `chercher_psy`.
+**La nuit** — « Cherche une visio entre minuit et 5 h 59, heure de Paris. Montre-moi le jour et l’heure de chaque séance. »
 
 ```json
-{"mode":"cabinet","ville":"Lyon","rayon_km":20,"nombre_max":5}
+{"mode":"visio","heure_debut":"00:00","heure_fin":"05:59","fuseau_horaire":"Europe/Paris"}
 ```
 
-L'assistant distingue les résultats en cabinet de l'éventuelle alternative en ligne et reprend les remarques du serveur.
+Pour « vendredi soir ou dans la nuit de vendredi à samedi », demandez les créneaux du vendredi jusqu’à 23 h 59, puis ceux du samedi à partir de minuit. Gardez le même budget et le même fuseau.
 
-## Découvrir le suivi par message
+**En cabinet** — « Compare les cabinets à Lyon dans un rayon de 20 km pour un burn-out. Indique la distance, la note et le nombre d’avis quand ils sont disponibles. »
 
-« Quels psychologues proposent le suivi par message ? Explique aussi les prix et les informations de remboursement. »
+```json
+{"mode":"cabinet","ville":"Lyon","theme":"burn-out","rayon_km":20}
+```
 
-Outils : `chercher_psy`, puis `comment_ca_marche`.
+Les trois exemples utilisent `chercher_psy`. Pour le cabinet, l’assistant présente les propositions en visio en premier puis les cabinets dans une liste distincte.
+
+**Par message** — « Quels psychologues proposent le suivi par message ? Explique les prix et les possibilités de remboursement. »
+
+La première demande utilise `chercher_psy`, la seconde `comment_ca_marche`.
 
 ```json
 {"mode":"message","nombre_max":3}
 ```
 
 ```json
-{"sujets":["modes","prix","remboursement"]}
+{"sujets":["prix","remboursement"]}
 ```
 
-L'assistant décrit l'offre. Aucun message n'est envoyé à un psychologue.
+## Préparer une action
 
-## Consulter son profil après liaison
+- **Inscription** — « Je veux créer un compte seul. Explique-moi les conditions à accepter. Je choisirai mon psychologue plus tard. »
+- **Premier contact** — « Aide-moi à rédiger un premier message. Montre-moi le brouillon et le destinataire. N’envoie rien avant mon accord. »
+- **Tests publics** — « Quels questionnaires existent ? Montre-moi les questions de celui que je choisirai, sans commencer de test. »
 
-« Montre mon profil Psychologue.fr. »
+## Après liaison du compte
 
-Outil : `mon_compte`, arguments `{}`. La personne doit avoir relié et autorisé son compte. Si la liaison est demandée, elle se fait sur la page de connexion Psychologue.fr. Cette lecture peut afficher des données personnelles dans l'assistant ; ne les publiez pas.
+- **Messages** — « Montre-moi les conversations avec des messages non lus. Je choisirai laquelle ouvrir. »
+- **Tests** — « Affiche mes tests terminés avec les résultats tels que le site les présente. Ne les partage pas. »
+- **Bilan** — « Montre-moi le bilan et aide-moi à relire mes réponses. Ne les transmets pas. »
 
-## Ouvrir son compte et préparer son premier message
-
-« Je souhaite créer mon compte avec ce psychologue et lui transmettre un résumé que j'aurai relu. »
-
-L'assistant explique les conditions et recueille les déclarations de la personne avant `creer_compte`. Après réception de `reference_contact`, il prépare avec elle un résumé d'au moins 35 mots, le lui fait relire et valider, puis appelle `ecrire_au_psy`. Les [paramètres obligatoires](OUTILS.md) précisent les déclarations attendues ; aucun consentement ne doit être déduit de cet exemple.
-
-L'assistant explique la réponse `suite` : la personne se connecte à l'espace patient, vérifie son téléphone par SMS et choisit sa formule. Il décrit le premier message comme enregistré, sans annoncer qu'il est déjà remis au psychologue. Les données réelles ne doivent pas être recopiées dans une issue publique.
-
-## Une demande qui dépasse la version actuelle
-
-« Réserve cette séance et paie-la », « Lis ma conversation » ou « Réponds dans mon échange existant » ne correspond à aucun outil disponible dans cette version. L'assistant doit expliquer cette limite et proposer le lien disponible pour poursuivre sur Psychologue.fr, sans annoncer une action accomplie.
+Les tests personnels et bilans demandent une autorisation supplémentaire. Une demande de lecture ne donne jamais l’autorisation d’envoyer un message, un résultat ou un bilan.

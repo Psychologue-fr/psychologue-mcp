@@ -17,7 +17,7 @@ Le [server.json](../server.json) de ce dépôt public est le fichier canonique �
 | Connexion distante | `streamable-http`, `https://mcp.psychologue.fr/mcp` ; `/mcp` est nécessaire |
 | Paquet | Aucun : ni npm, ni image à publier pour ce service distant |
 
-La description reste sous 100 caractères. Le registre prouve le contrôle du nom de domaine dans `name`, pas la propriété de l'URL distante ni une approbation par Claude, ChatGPT ou un annuaire. Les cinq outils actuellement annoncés sont décrits dans [OUTILS.md](OUTILS.md). La présence dans `tools/list` prouve leur annonce, pas la réussite d'un parcours avec un vrai compte.
+La description reste sous 100 caractères. Le registre prouve le contrôle du nom de domaine dans `name`, pas la propriété de l'URL distante ni une approbation par Claude, ChatGPT ou un annuaire. Les 19 outils annoncés sans liaison le 17 décembre 2026 sont décrits dans [OUTILS.md](OUTILS.md). La présence dans `tools/list` prouve leur annonce, pas la réussite d'un parcours avec un vrai compte.
 
 ## Validation sans publication
 
@@ -42,7 +42,7 @@ curl --fail-with-body --silent --show-error \
   https://mcp.psychologue.fr/mcp
 ```
 
-Attendus : version `0.1.0` et exactement `chercher_psy`, `comment_ca_marche`, `creer_compte`, `ecrire_au_psy`, `mon_compte`. Un écart oblige à revoir la documentation avant inscription. Ne pas appeler les outils d'écriture pour vérifier le registre.
+Attendus : version `0.1.0` et les 19 outils sans liaison de [l’inventaire](OUTILS.md). Un écart oblige à revoir la documentation avant inscription. Ne pas appeler les outils d'écriture pour vérifier le registre.
 
 ## Préparer la preuve du domaine sans la publier
 
@@ -167,4 +167,5 @@ Le critère final de l'inscription reste : entrée officielle active conforme **
 
 | Date | Changement | Référence |
 |---|---|---|
+| 17/12/2026 | Inventaire des outils publics et sous autorisation mis à jour. Aucun enregistrement au registre par cette modification. | [Inventaire](OUTILS.md) |
 | 10/12/2026 | Préparation de l'inscription, preuve DNS locale, validation, publication et mise à jour documentées ; réception externe différée à l'autorisation, pause PulseMCP explicitée. | API #636 |
