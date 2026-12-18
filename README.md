@@ -31,7 +31,7 @@ Consultez la [politique de confidentialité](https://www.psychologue.fr/mentions
 
 ## Pour les développeurs
 
-**Version 0.1.0 · Inventaire du 17 décembre 2026.** Le serveur annonce 19 outils sans liaison, dont quatre lectures publiques. Après liaison, 18 restent annoncés. Seule la création de compte disparaît. Utilisez `tools/list` dans la session courante pour connaître les schémas disponibles. La présence d’un outil ne garantit pas les droits de l’utiliser.
+**Version 0.1.0 · Inventaire du 18 décembre 2026.** Le serveur annonce 19 outils sans liaison, dont quatre lectures publiques. Lors des essais avec une liaison simulée, 18 outils restaient annoncés. Seule la création de compte disparaissait. Utilisez `tools/list` dans la session courante pour connaître les schémas disponibles. La présence d’un outil ne garantit pas les droits de l’utiliser.
 
 Ce dépôt contient la documentation publique du service distant. Le code du serveur reste privé. Aucun paquet à installer.
 

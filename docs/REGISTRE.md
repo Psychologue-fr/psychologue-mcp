@@ -17,7 +17,7 @@ Le [server.json](../server.json) de ce dépôt public est le fichier canonique �
 | Connexion distante | `streamable-http`, `https://mcp.psychologue.fr/mcp` ; `/mcp` est nécessaire |
 | Paquet | Aucun : ni npm, ni image à publier pour ce service distant |
 
-La description reste sous 100 caractères. Le registre prouve le contrôle du nom de domaine dans `name`, pas la propriété de l'URL distante ni une approbation par Claude, ChatGPT ou un annuaire. Les 19 outils annoncés sans liaison le 17 décembre 2026 sont décrits dans [OUTILS.md](OUTILS.md). La présence dans `tools/list` prouve leur annonce, pas la réussite d'un parcours avec un vrai compte.
+La description reste sous 100 caractères. Le registre prouve le contrôle du nom de domaine dans `name`, pas la propriété de l'URL distante ni une approbation par Claude, ChatGPT ou un annuaire. Les 19 outils annoncés sans liaison le 18 décembre 2026 sont décrits dans [OUTILS.md](OUTILS.md). Les autorisations effectives dépendent du compte et de l’assistant. Le contrôle des 18 outils après liaison repose sur une simulation.
 
 ## Validation sans publication
 
